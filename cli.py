@@ -1,7 +1,6 @@
 import argparse
  
-from calc import integration, series
- 
+from calc import arrays, integration, series, sorting
  
 def build_parser():
     parser = argparse.ArgumentParser(
@@ -52,6 +51,40 @@ def build_parser():
                        help="верхний предел интегрирования, больше нижнего")
     integ.add_argument("--steps", type=int, required=True,
                        help="число прямоугольников: целое от 1 до 100000")
- 
+
+    fill = commands.add_parser(
+        "fill", help="создать массив случайных целых чисел",
+        description="Генерация массива случайных целых чисел (вывод на экран или в файл).",
+        allow_abbrev=False)
+    fill.add_argument("-c", "--count", type=int, required=True,
+                      help=f"количество элементов: от 1 до {arrays.MAX_COUNT}")
+    fill.add_argument("--min", dest="low", type=int, default=arrays.MIN_VALUE,
+                      help=f"нижняя граница значений; по умолчанию {arrays.MIN_VALUE}")
+    fill.add_argument("--max", dest="high", type=int, default=arrays.MAX_VALUE,
+                      help=f"верхняя граница значений; по умолчанию {arrays.MAX_VALUE}")
+    fill.add_argument("--seed", type=int, default=None,
+                      help="начальное значение генератора (для повторяемости)")
+    fill.add_argument("-o", "--output", help="файл для массива; без него вывод на экран")
+
+    sort = commands.add_parser(
+        "sort", help="сортировка массива целых чисел",
+        description="Сортировка массива: пузырьком, выбором, вставками или подсчётом.",
+        allow_abbrev=False)
+    sort.add_argument("-m", "--method", required=True, choices=sorted(sorting.METHODS),
+                      help="метод сортировки")
+    sort.add_argument("--order", choices=["asc", "desc"], default="asc",
+                      help="asc — по возрастанию, desc — по убыванию; по умолчанию asc")
+    sort.add_argument("-i", "--input", help="файл с массивом; без него ввод с клавиатуры")
+    sort.add_argument("-o", "--output", help="файл для результата; без него вывод на экран")
+
+    search = commands.add_parser(
+        "search", help="двоичный поиск значения в упорядоченном массиве",
+        description="Двоичный поиск числа в массиве, упорядоченном по возрастанию.",
+        allow_abbrev=False)
+    search.add_argument("-v", "--value", type=int, required=True,
+                        help=f"искомое целое число, по модулю не более {arrays.MAX_SEARCH}")
+    search.add_argument("-i", "--input",
+                        help="файл с массивом по возрастанию; без него ввод с клавиатуры")
+
     return parser
  

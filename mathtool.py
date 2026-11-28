@@ -1,6 +1,7 @@
 import sys
+import time
 import cli
-from calc import equation, integration, series, stats
+from calc import arrays, equation, integration, series, sorting, stats
 EXIT_OK = 0
 EXIT_DATA_ERROR = 1
 
@@ -99,11 +100,112 @@ def handle_integrate(args):
     print(f"Значение интеграла: {result:.{integration.DIGITS}f}")
     return EXIT_OK
 
+def measure(name, operation, parameters):
+    """Выполнить operation(*parameters), вывести время в stderr, вернуть результат."""
+    start = time.perf_counter()
+    result = operation(*parameters)
+    elapsed = time.perf_counter() - start
+    print(f"Время операции {name}: {elapsed:.6f} с", file=sys.stderr)
+    return result
+
+def read_array(path):
+    """Прочитать массив целых чисел из файла или с клавиатуры (для sort и search)."""
+    if path is not None:
+        try:
+            with open(path, encoding="utf-8-sig") as handle:
+                text = handle.read()
+        except UnicodeDecodeError:
+            raise ValueError(f"файл не в кодировке UTF-8: {path}") from None
+    else:
+        lines = []
+        print("Введите числа (пустая строка — конец ввода):", file=sys.stderr, flush=True)
+        while True:
+            try:
+                line = input()
+            except EOFError:
+                break
+            if line.strip() == "":
+                break
+            lines.append(line)
+        text = " ".join(lines)
+
+    words = text.replace(",", " ").split()
+    values = []
+    for word in words:
+        try:
+            values.append(int(word))
+        except ValueError:
+            raise ValueError(f"{word} не является целым числом") from None
+    if not arrays.check_count(len(values)):
+        raise ValueError(f"количество элементов вне диапазона 1..{arrays.MAX_COUNT}")
+    if not arrays.check_values(values):
+        raise ValueError(f"значение вне диапазона {arrays.MIN_VALUE}..{arrays.MAX_VALUE}")
+    return values
+
+def write_array(values, path):
+    """Записать массив в файл одной строкой (UTF-8)."""
+    try:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(" ".join(str(x) for x in values) + "\n")
+    except OSError:
+        raise ValueError(f"не удалось записать файл: {path}") from None
+
+
+def output_array(values, path):
+    """Вывести массив на экран или записать в файл и сообщить об этом."""
+    if path is not None:
+        write_array(values, path)
+        print(f"Записано элементов: {len(values)} в файл {path}")
+    else:
+        print(" ".join(str(x) for x in values))
+
+
+def handle_fill(args):
+    """Команда fill: создать массив случайных чисел."""
+    if not arrays.check_count(args.count):
+        raise ValueError(f"количество элементов вне диапазона 1..{arrays.MAX_COUNT}")
+    if not arrays.check_range(args.low, args.high):
+        raise ValueError(f"границы значений должны лежать в диапазоне "
+                         f"{arrays.MIN_VALUE}..{arrays.MAX_VALUE}, min <= max")
+    values = measure("fill", arrays.fill, [args.count, args.low, args.high, args.seed])
+    output_array(values, args.output)
+    return EXIT_OK
+
+
+def handle_sort(args):
+    """Команда sort: отсортировать массив выбранным методом."""
+    values = read_array(args.input)
+    method = sorting.METHODS[args.method]
+    descending = (args.order == "desc")
+    measure(f"sort ({args.method})", method, [values, descending])
+    output_array(values, args.output)
+    print("Массив отсортирован.")
+    return EXIT_OK
+
+
+def handle_search(args):
+    """Команда search: двоичный поиск; печатает номер элемента (индекс + 1)."""
+    if abs(args.value) > arrays.MAX_SEARCH:
+        raise ValueError(f"модуль искомого числа больше {arrays.MAX_SEARCH}")
+    values = read_array(args.input)
+    if not arrays.is_sorted_asc(values):
+        raise ValueError("массив не упорядочен по возрастанию")
+    index = measure("search", arrays.binary_search, [values, args.value])
+    if index is None:
+        print(f"Значение {args.value} не найдено.")
+        return EXIT_DATA_ERROR
+    print(f"Значение {args.value} имеет элемент с индексом {index + 1}.")
+    return EXIT_OK
+
+
 HANDLERS = {
     "solve": handle_solve,
     "stats": handle_stats,
     "series": handle_series,
     "integrate": handle_integrate,
+    "fill": handle_fill,
+    "sort": handle_sort,
+    "search": handle_search,
 }
 
 
