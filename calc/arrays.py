@@ -1,5 +1,4 @@
 import random
-import random
 MIN_VALUE = -100
 MAX_VALUE = 100
 MAX_COUNT = 1_000_000
@@ -39,3 +38,21 @@ def binary_search(values, target):
         else:
             right = middle - 1
     return None
+def check_count(count):
+    """Проверяет допустимое количество элементов."""
+    return 1 <= count <= MAX_COUNT
+
+
+def check_range(low, high):
+    """Проверяет допустимые границы значений."""
+    return MIN_VALUE <= low <= high <= MAX_VALUE
+
+
+def check_values(values):
+    """Проверяет допустимость значений массива."""
+    return all(MIN_VALUE <= value <= MAX_VALUE for value in values)
+
+
+def is_sorted_asc(values):
+    """Проверяет сортировку массива по возрастанию."""
+    return is_ascending(values)
