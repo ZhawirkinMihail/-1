@@ -1,6 +1,6 @@
 # mathtool
 
-Консольное приложение (лабораторная работа № 3, «Обработка массивов»).
+Консольное приложение (лабораторная работа № 4, «Оптимальные алгоритмы сортировки»).
 Продолжение работ № 1 и № 2: команды `solve`, `stats`, `series`, `integrate` сохранены, добавлены `fill`, `sort`, `search`.
 
 Запускать нужно из каталога репозитория (иначе `--input numbers.txt` не найдёт файл).
@@ -16,9 +16,12 @@
     python mathtool.py series --func sqplus --terms 6
     python mathtool.py series --func third --eps 0.0001
     python mathtool.py integrate --func ratio --from 0 --to 20 --steps 1000
-    python mathtool.py fill -c 20 --min -10 --max 10 --seed 1 -o example.txt
+    python mathtool.py fill -c 20 --min -10 --max 10 --seed 1 -o small.txt
     python mathtool.py sort -m counting -i small.txt -o sorted.txt
     python mathtool.py search -v 5 -i sorted.txt
+    python mathtool.py sort -m quick -i example.txt
+    python mathtool.py sort -m merge --order desc -i example.txt
+    python mathtool.py sort -m heap -i example.txt -o sorted.txt
 
 | Команда   | Параметры |
 |-----------|-----------|
@@ -27,7 +30,7 @@
 | series    | `--func {third,sqplus}`, ровно один из `--terms` (1..10000) и `--eps` (0 < eps ≤ 0.0001) |
 | integrate | `--func {ratio,root}`, `--from`, `--to`, `--steps` (1..100000); пределы внутри промежутка функции |
 | fill      | `-c` (1..1000000), `--min`/`--max` (-100..100, min ≤ max), `--seed`, `-o` — файл (иначе на экран) |
-| sort      | `-m {bubble,selection,insertion,counting}`, `--order {asc,desc}`, `-i` (иначе ввод с клавиатуры), `-o` |
+| sort      | `-m {bubble,selection,insertion,counting,quick,merge,heap}`, `--order {asc,desc}`, `-i` (иначе ввод с клавиатуры), `-o` |
 | search    | `-v` — искомое число (по модулю не более 1000), `-i` — файл с массивом по возрастанию; выводится индекс + 1 |
 
 ## Структура
@@ -40,7 +43,7 @@
         series.py     сумма ряда
         integration.py  численное интегрирование
         arrays.py     константы, генерация, проверка данных, двоичный поиск
-        sorting.py    четыре сортировки и таблица METHODS
+        sorting.py    семь сортировок (bubble, selection, insertion, counting, quick, merge, heap) и таблица METHODS
     numbers.txt       пример данных для stats
     tests.txt         набор тестов
     run_tests.py      автоматический прогон tests.txt
@@ -62,3 +65,4 @@
 - ряд: функция слагаемого + строка в `FORMULAS` (`calc/series.py`);
 - функцию интеграла: функция + строка в `FUNCTIONS` (`calc/integration.py`);
 - метод сортировки: функция `f(array, descending=False)` + строка в `METHODS` (`calc/sorting.py`).
+ 

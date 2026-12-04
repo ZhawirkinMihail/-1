@@ -6,6 +6,9 @@ def out_of_order(a, b, descending):
     else:
         return a > b
 
+def earlier(a, b, descending):
+    return out_of_order(b, a, descending)
+
 def bubble(values, descending):
     n = len(values)
     for i in range(0, n - 1):
