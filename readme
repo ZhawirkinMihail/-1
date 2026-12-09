@@ -18,7 +18,7 @@
     python mathtool.py integrate --func ratio --from 0 --to 20 --steps 1000
     python mathtool.py fill -c 20 --min -10 --max 10 --seed 1 -o small.txt
     python mathtool.py sort -m counting -i small.txt -o sorted.txt
-    python mathtool.py search -v 5 -i sorted.txt
+    python mathtool.py search -v -5 -i sorted.txt
     python mathtool.py sort -m quick -i example.txt
     python mathtool.py sort -m merge --order desc -i example.txt
     python mathtool.py sort -m heap -i example.txt -o sorted.txt
