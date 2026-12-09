@@ -22,6 +22,11 @@
     python mathtool.py sort -m quick -i example.txt
     python mathtool.py sort -m merge --order desc -i example.txt
     python mathtool.py sort -m heap -i example.txt -o sorted.txt
+    python mathtool.py select -k 3 -i numbers.txt
+    python mathtool.py select -k 2 -i numbers.txt --seed 1
+    python mathtool.py shuffle -i numbers.txt
+    python mathtool.py shuffle -i numbers.txt --seed 1
+    python mathtool.py shuffle -i numbers.txt --seed 1 -o shuffled.txt
 
 | Команда   | Параметры |
 |-----------|-----------|

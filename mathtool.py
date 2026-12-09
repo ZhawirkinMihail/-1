@@ -1,7 +1,7 @@
 import sys
 import time
 import cli
-from calc import arrays, equation, integration, series, sorting, stats
+from calc import arrays, equation, integration, series, sorting, stats, selection
 EXIT_OK = 0
 EXIT_DATA_ERROR = 1
 
@@ -11,7 +11,6 @@ def ask_coefficient(name):
         return int(text)
     except ValueError:
         raise ValueError(f"коэффициент {name} не является целым числом") from None
-
 
 def handle_solve(args):
     given = [args.a, args.b, args.c]
