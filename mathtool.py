@@ -196,6 +196,30 @@ def handle_search(args):
     print(f"Значение {args.value} имеет элемент с индексом {index + 1}.")
     return EXIT_OK
 
+def handle_select(args):
+    values = read_array(args.input)
+
+    result = measure(
+        "select",
+        selection.statistic,
+        [values, args.rank, args.seed]
+    )
+
+    print(f"Значение порядковой статистики: {result}")
+    return EXIT_OK
+
+def handle_shuffle(args):
+    values = read_array(args.input)
+
+    measure(
+        "shuffle",
+        arrays.shuffle,
+        [values, args.seed]
+    )
+
+    output_array(values, args.output)
+    print("Массив перемешан.")
+    return EXIT_OK
 
 HANDLERS = {
     "solve": handle_solve,
@@ -205,6 +229,8 @@ HANDLERS = {
     "fill": handle_fill,
     "sort": handle_sort,
     "search": handle_search,
+    "select": handle_select,
+    "shuffle": handle_shuffle,
 }
 
 

@@ -1,6 +1,6 @@
 import argparse
  
-from calc import arrays, integration, series, sorting
+from calc import arrays, integration, series, sorting, selection
  
 def build_parser():
     parser = argparse.ArgumentParser(
@@ -85,6 +85,55 @@ def build_parser():
                         help=f"искомое целое число, по модулю не более {arrays.MAX_SEARCH}")
     search.add_argument("-i", "--input",
                         help="файл с массивом по возрастанию; без него ввод с клавиатуры")
+
+    select = commands.add_parser(
+        "select",
+        help="поиск k-й порядковой статистики",
+        allow_abbrev=False
+    )
+
+    select.add_argument(
+        "-k", "--rank",
+        dest="rank",
+        type=int,
+        required=True,
+        help="номер порядковой статистики"
+    )
+
+    select.add_argument(
+        "-i", "--input",
+        help="файл с массивом; без него ввод с клавиатуры"
+    )
+
+    select.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="начальное значение генератора"
+    )
+
+    shuffle = commands.add_parser(
+        "shuffle",
+        help="перемешивание массива",
+        allow_abbrev=False
+    )
+
+    shuffle.add_argument(
+        "-i", "--input",
+        help="файл с массивом; без него ввод с клавиатуры"
+    )
+
+    shuffle.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="начальное значение генератора"
+    )
+
+    shuffle.add_argument(
+        "-o", "--output",
+        help="файл для результата"
+    )
 
     return parser
  

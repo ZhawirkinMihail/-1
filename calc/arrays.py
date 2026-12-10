@@ -56,3 +56,12 @@ def check_values(values):
 def is_sorted_asc(values):
     """Проверяет сортировку массива по возрастанию."""
     return is_ascending(values)
+
+
+def shuffle(values, seed=None):
+    """Перемешивание массива алгоритмом Фишера — Йетса."""
+    rng = random.Random(seed)
+
+    for i in range(len(values) - 1, 0, -1):
+        j = rng.randint(0, i)
+        values[i], values[j] = values[j], values[i]
