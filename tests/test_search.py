@@ -33,6 +33,17 @@ class SearchTests(unittest.TestCase):
         self.assertIsNotNone(index)
         self.assertEqual(values[index], 2)
 
+    def test_every_element_found(self):
+        for size in range(1, 12):
+            values = list(range(-5, -5 + size))
+            for target in values:
+                with self.subTest(size=size, target=target):
+                    index = binary_search(values, target)
+                    self.assertIsNotNone(index)
+                    self.assertEqual(values[index], target)
 
+    def test_empty_list(self):
+        self.assertIsNone(binary_search([], 1))
+        
 if __name__ == "__main__":
     unittest.main()
