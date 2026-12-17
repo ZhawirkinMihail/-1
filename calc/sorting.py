@@ -56,7 +56,7 @@ def counting(values, descending=False):
 def quick(array, descending=False):
     """Быстрая сортировка Хоара (опорное значение — из середины части)."""
     quick_range(array, 0, len(array) - 1, descending)
-
+    
 def quick_range(array, left, right, descending):
     """Упорядочивает array[left..right]; рекурсия — только в меньшую часть."""
     while left < right:

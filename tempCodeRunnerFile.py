@@ -1,0 +1,7 @@
+sortt(bubble)
+sortt(selection)
+sortt(insertion)
+sortt(counting)
+sortt(quick)
+sortt(merge)
+sortt(heap)
