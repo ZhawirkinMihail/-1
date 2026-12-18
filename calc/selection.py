@@ -1,15 +1,10 @@
-
 import random
 
 
 def partition(values, left, right, rng):
-    "Разбиение массива по алгоритму Ломуто"
+    """Разделяет часть массива относительно опорного элемента."""
     pivot_index = rng.randint(left, right)
-
-    values[pivot_index], values[right] = (
-        values[right], values[pivot_index]
-    )
-
+    values[pivot_index], values[right] = values[right], values[pivot_index]
     pivot = values[right]
     i = left
 
@@ -19,7 +14,6 @@ def partition(values, left, right, rng):
             i += 1
 
     values[i], values[right] = values[right], values[i]
-
     return i
 
 
@@ -36,20 +30,19 @@ def statistic(values, k, seed=None):
         raise ValueError("k вне допустимого диапазона")
 
     rng = random.Random(seed)
-
     target = k - 1
     left = 0
     right = len(values) - 1
 
     while left < right:
-        p = partition(values, left, right, rng)
+        pivot = partition(values, left, right, rng)
 
-        if target == p:
-            return values[p]
+        if target == pivot:
+            return values[pivot]
 
-        if target < p:
-            right = p - 1
+        if target < pivot:
+            right = pivot - 1
         else:
-            left = p + 1
+            left = pivot + 1
 
     return values[left]
